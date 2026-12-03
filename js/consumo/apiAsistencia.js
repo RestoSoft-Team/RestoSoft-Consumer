@@ -1,4 +1,4 @@
-import { API_BASE, TOKEN } from "./config.js";
+import { API_BASE, TOKEN, KIOSCO_API_KEY } from "./config.js";
 
 // ─────────────────────────────────────────────
 // HEADERS COMUNES CON AUTORIZACIÓN
@@ -74,13 +74,20 @@ export const apiAsistencia = {
     /**
      * Marca asistencia mediante lector de código de barras (kiosco público).
      * La pantalla del kiosco no tiene sesión: la empresa llega por la URL
-     * del enlace (?empresa=N) hasta que el back resuelva la empresa del
-     * usuario a partir del propio carnet (tarea pendiente de back).
+     * del enlace (?empresa=N).
+     * Si el back tiene configurada restosoft.kiosco.api-key, el kiosco debe
+     * enviar el header X-Kiosco-Key: se guarda una vez en el navegador del
+     * kiosco (localStorage "kioscoApiKey"). Con la clave activada, el back
+     * rechaza marcajes desde fuera del local sin la clave (403).
      */
     marcarPorCodigo: async (codigoBarras, idEmpresa) => {
+        const headers = { "Content-Type": "application/json" };
+        if (KIOSCO_API_KEY) {
+            headers["X-Kiosco-Key"] = KIOSCO_API_KEY;
+        }
         const response = await fetch(`${API_BASE}/asistencias/marcar`, {
             method: "POST",
-            headers: getAuthHeaders({ "Content-Type": "application/json" }),
+            headers: headers,
             body: JSON.stringify({ codigoBarras, idEmpresa })
         });
         const data = await response.json().catch(() => ({}));

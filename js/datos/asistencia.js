@@ -405,6 +405,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     dom.btnRegistrarEntrada.addEventListener("click", () => {
         dom.modalEntrada.classList.add("show");
     });
+
+    // Kiosco de asistencia: abre la pantalla pública de marcación por código
+    // de barras en una pestaña nueva, con la empresa de la sesión. Esa pestaña
+    // es la que se deja en el equipo de entrada del local.
+    const btnAbrirKiosco = document.getElementById("btnAbrirKiosco");
+    if (btnAbrirKiosco && perfilData?.empresa?.id) {
+        btnAbrirKiosco.addEventListener("click", () => {
+            window.open(
+                `asistencia-Kiosco.html?empresa=${perfilData.empresa.id}`,
+                "_blank"
+            );
+        });
+    }
     dom.btnConfirmarEntrada.addEventListener("click", confirmarEntrada);
     dom.btnConfirmarSalida.addEventListener("click", confirmarSalida);
     
