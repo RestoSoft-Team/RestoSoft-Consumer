@@ -244,7 +244,16 @@ function renderTables() {
 // =========================================
 async function cargarPerfilUsuario() {
 
-     const perfilData = await apiProfile.obtenerInfoMe();
+    let perfilData;
+    try {
+        perfilData = await apiProfile.obtenerInfoMe();
+    } catch (e) {
+        console.error("Error al validar la sesión:", e);
+        window.location.href =
+            "error.html?code=503&msg=" +
+            encodeURIComponent("No se pudo validar tu sesión. Verifica que el servidor esté disponible e inténtalo de nuevo.");
+        return;
+    }
 
         const rolesPermitidos = ["MESERO", "ADMINISTRADOR"];
 
@@ -257,6 +266,7 @@ async function cargarPerfilUsuario() {
             );
 
             window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+            return;
         }
 
         generarSidebar('sidebar-container', "mesas", "mesas", perfilData.rol.nombre);
@@ -267,8 +277,6 @@ async function cargarPerfilUsuario() {
     if (!infoPerfilContainer) return;
 
     try {
-        const perfilData = await apiProfile.obtenerInfoMe();
-
         const empresaData = perfilData?.empresa || perfilData?.Data?.empresa;
         const nombreRaw = empresaData?.nombre || "";
 

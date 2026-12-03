@@ -307,7 +307,16 @@ function iniciarModuloTransferencia() {
     }
     async function cargarPerfilUsuario() {
 
-         const perfilData = await apiProfile.obtenerInfoMe();
+        let perfilData;
+        try {
+            perfilData = await apiProfile.obtenerInfoMe();
+        } catch (e) {
+            console.error("Error al validar la sesión:", e);
+            window.location.href =
+                "error.html?code=503&msg=" +
+                encodeURIComponent("No se pudo validar tu sesión. Verifica que el servidor esté disponible e inténtalo de nuevo.");
+            return;
+        }
 
         const rolesPermitidos = ["MESERO", "ADMINISTRADOR"];
 
@@ -320,6 +329,7 @@ function iniciarModuloTransferencia() {
             );
 
             window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+            return;
         }
 
         generarSidebar('sidebar-container', "mesas", "transferir_mesa", perfilData.rol.nombre);
@@ -330,8 +340,6 @@ function iniciarModuloTransferencia() {
         if (!infoPerfilContainer) return;
 
         try {
-            const perfilData = await apiProfile.obtenerInfoMe();
-
             const empresaData = perfilData?.empresa || perfilData?.Data?.empresa;
             const nombreRaw = empresaData?.nombre || "";
 

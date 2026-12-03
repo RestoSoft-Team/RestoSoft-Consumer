@@ -127,7 +127,17 @@ function actualizarEstadisticas() {
     dom.statTotales.textContent = totales;
     dom.statPorcentaje.textContent = `${porcentaje}%`;
 }
-async function cargarPerfilUsuario() { const perfilData = await apiProfile.obtenerInfoMe();
+async function cargarPerfilUsuario() {
+    let perfilData;
+    try {
+        perfilData = await apiProfile.obtenerInfoMe();
+    } catch (e) {
+        console.error("Error al validar la sesión:", e);
+        window.location.href =
+            "error.html?code=503&msg=" +
+            encodeURIComponent("No se pudo validar tu sesión. Verifica que el servidor esté disponible e inténtalo de nuevo.");
+        return;
+    }
 
         const rolesPermitidos = ["MESERO", "ADMINISTRADOR"];
 
@@ -140,6 +150,7 @@ async function cargarPerfilUsuario() { const perfilData = await apiProfile.obten
             );
 
             window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+            return;
         }
         generarSidebar('sidebar-container', "mesas", "mapa_mesas", perfilData.rol.nombre);
 
@@ -149,8 +160,6 @@ async function cargarPerfilUsuario() { const perfilData = await apiProfile.obten
     if (!infoPerfilContainer) return;
 
     try {
-        const perfilData = await apiProfile.obtenerInfoMe();
-
         const empresaData = perfilData?.empresa || perfilData?.Data?.empresa;
         const nombreRaw = empresaData?.nombre || "";
 

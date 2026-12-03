@@ -188,6 +188,7 @@ async function cargarPerfilUsuario() {
             );
 
             window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+            return;
         }
 
         generarSidebar('sidebar-container', "dashboard", "dashboard_inicio", perfilData.rol.nombre);

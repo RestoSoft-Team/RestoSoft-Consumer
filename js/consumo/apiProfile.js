@@ -1,4 +1,4 @@
-import { API_BASE, TOKEN } from "../consumo/config.js";
+import { API_BASE, TOKEN, TOKEN_CLIENTE } from "../consumo/config.js";
 
 export const apiProfile = {
 
@@ -58,7 +58,7 @@ export const apiProfileCliente = {
   obtenerInfoMe: async () => {
     const response = await fetch(`${API_BASE}/usuarios/me`, {
       headers: {
-        Authorization: `Bearer ${TOKEN}`,
+        Authorization: `Bearer ${TOKEN_CLIENTE}`,
       },
     });
 
@@ -85,7 +85,7 @@ export const apiProfileCliente = {
     const response = await fetch(`${API_BASE}/usuarios/${idEmpleado}`, {
       method: "PUT",
       headers: {
-        Authorization: `Bearer ${TOKEN}`,
+        Authorization: `Bearer ${TOKEN_CLIENTE}`,
       },
       body: formData,
     });

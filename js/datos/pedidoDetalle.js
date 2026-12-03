@@ -372,7 +372,16 @@ function actualizarEstadisticas(detalles) {
 
 async function cargarPerfilUsuario() {
 
-    const perfilData = await apiProfile.obtenerInfoMe();
+    let perfilData;
+    try {
+        perfilData = await apiProfile.obtenerInfoMe();
+    } catch (e) {
+        console.error("Error al validar la sesión:", e);
+        window.location.href =
+            "error.html?code=503&msg=" +
+            encodeURIComponent("No se pudo validar tu sesión. Verifica que el servidor esté disponible e inténtalo de nuevo.");
+        return;
+    }
 
     const rolesPermitidos = ["MESERO", "ADMINISTRADOR"];
 
@@ -385,6 +394,7 @@ async function cargarPerfilUsuario() {
         );
 
         window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+        return;
     }
 
     generarSidebar('sidebar-container', "pedidos", "detalle_pedido", perfilData.rol.nombre);
@@ -394,7 +404,6 @@ async function cargarPerfilUsuario() {
     if (!infoPerfilContainer) return;
 
     try {
-        const perfilData = await apiProfile.obtenerInfoMe();
         const nombreRaw = perfilData?.empresa?.nombre || "";
         if (nombreRaw.trim() !== "" && nombreEmpresaContainer) nombreEmpresaContainer.innerHTML = `<h6>${nombreRaw.toUpperCase()}</h6>`;
         else if (nombreEmpresaContainer) nombreEmpresaContainer.innerHTML = `<h6>RESTOSOFT</h6>`;

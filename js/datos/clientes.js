@@ -313,6 +313,7 @@ function cargarPerfilUsuario(perfilData) {
         );
 
         window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+        return;
     }
 
     generarSidebar('sidebar-container', "clientes", "clientes", perfilData.rol.nombre);
