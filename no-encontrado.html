@@ -119,12 +119,12 @@
 
 <body>
     <div class="error-wrap">
-        <div class="error-code">404</div>
+        <div class="error-code" id="errorCode">404</div>
         <div class="error-icon">
-            <i class="fa-solid fa-store-slash"></i>
+            <i class="fa-solid fa-store-slash" id="errorIconGlyph"></i>
         </div>
-        <h1>Empresa no encontrada</h1>
-        <p>El restaurante que buscas no existe o ya no está disponible. Verifica que la dirección sea correcta.</p>
+        <h1 id="errorTitle">Empresa no encontrada</h1>
+        <p id="errorMessage">El restaurante que buscas no existe o ya no está disponible. Verifica que la dirección sea correcta.</p>
         <div class="error-actions">
             <a href="/" class="btn-e btn-e-primary">
                 <i class="fa-solid fa-house"></i> Ir al Inicio
@@ -134,6 +134,22 @@
             </button>
         </div>
     </div>
+    <script>
+        // sesionContext.js redirige aquí con ?msg=<motivo> cuando la sesión
+        // del panel es inválida (sin token, token vencido o perfil sin
+        // empresa). En ese caso el mensaje real sustituye al texto genérico
+        // de "empresa no encontrada", que solo aplica a enlaces de empresa.
+        (function () {
+            var msg = new URLSearchParams(window.location.search).get("msg");
+            if (!msg) return;
+            document.getElementById("errorCode").textContent = "401";
+            document.getElementById("errorIconGlyph").className =
+                "fa-solid fa-triangle-exclamation";
+            document.getElementById("errorTitle").textContent =
+                "No se pudo continuar la sesión";
+            document.getElementById("errorMessage").textContent = msg;
+        })();
+    </script>
 </body>
 
 </html>

@@ -1,7 +1,6 @@
-import { API_BASE } from "./config.js";
+import { API_BASE, TOKEN_CLIENTE } from "./config.js";
 import { api as apiMesas } from "./apiMesas.js";
 import { apiProfileCliente } from "./apiProfile.js";
-import { TOKEN } from "./config.js";
 
 const apiProfile = apiProfileCliente;
 
@@ -10,7 +9,7 @@ export { apiMesas, apiProfile };
 export const apiReservaCliente = {
     listarMisReservas: async () => {
         const response = await fetch(`${API_BASE}/reserva-mesa/reserva/cliente`, {
-            headers: { Authorization: `Bearer ${TOKEN}` }
+            headers: { Authorization: `Bearer ${TOKEN_CLIENTE}` }
         });
         if (!response.ok) throw new Error("Error al listar tus reservas");
         return await response.json();
@@ -21,7 +20,7 @@ export const apiReservaCliente = {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${TOKEN}`,
+                Authorization: `Bearer ${TOKEN_CLIENTE}`,
             },
             body: JSON.stringify({ reserva, idsMesa }),
         });
@@ -38,7 +37,7 @@ export const apiReservaCliente = {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${TOKEN}`,
+                Authorization: `Bearer ${TOKEN_CLIENTE}`,
             },
             body: JSON.stringify({ reserva, idsMesa }),
         });

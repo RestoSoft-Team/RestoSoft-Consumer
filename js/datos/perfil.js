@@ -210,6 +210,7 @@ async function initProfile() {
       );
 
       window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+      return;
     }
 
     generarSidebar(

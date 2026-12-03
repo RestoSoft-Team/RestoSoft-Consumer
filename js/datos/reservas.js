@@ -304,6 +304,7 @@ if (!rolesPermitidos.includes(perfilData?.rol?.nombre)) {
     );
 
     window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+    return;
 }
 
   generarSidebar('sidebar-container', "reservas", "reservas", perfilData.rol.nombre);

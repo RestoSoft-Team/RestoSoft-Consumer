@@ -534,6 +534,7 @@ function cargarPerfilUI(perfilData) {
         );
 
         window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+        return;
     }
 
 

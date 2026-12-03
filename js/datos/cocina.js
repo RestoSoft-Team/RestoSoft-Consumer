@@ -239,6 +239,7 @@ async function cargarPerfilUsuario() {
             );
 
             window.location.href = `error.html?code=${codigo}&msg=${mensaje}`;
+            return;
         }
 
         generarSidebar('sidebar-container', "cocina", "pedidos_cocina", perfilData.rol.nombre);

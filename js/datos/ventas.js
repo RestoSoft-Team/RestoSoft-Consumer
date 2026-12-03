@@ -1,5 +1,5 @@
 // js/ventas.js
-import { apiVentas } from 'consumo/apiVentas.js';
+import { apiVentas } from '../consumo/apiVentas.js';
 
 export const listarVentas = apiVentas.listarVentas;
 export const listarVentasPorFecha = apiVentas.listarVentasPorFecha;

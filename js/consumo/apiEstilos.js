@@ -1,11 +1,11 @@
-import { API_BASE, TOKEN } from "../consumo/config.js";
+import { API_BASE, TOKEN_CLIENTE } from "../consumo/config.js";
 
   export default async function estilosInicio() {
     try {
 
       const response = await fetch(`${API_BASE}/estilosEmpresa`, {
         headers: {
-          Authorization: `Bearer ${TOKEN}`,
+          Authorization: `Bearer ${TOKEN_CLIENTE}`,
         },
       });
 

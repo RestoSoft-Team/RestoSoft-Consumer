@@ -3,6 +3,7 @@ import {
   apiMesas,
   apiProfile,
 } from "../consumo/apiReservasCliente.js";
+import { TOKEN_CLIENTE } from "../consumo/config.js";
 import { ApiCliente } from "../consumo/apiCliente.js";
 import estilosInicio from "../consumo/apiEstilos.js";
 
@@ -95,8 +96,8 @@ const PanelClienteApp = (function () {
         await Promise.all([
           apiProfile.obtenerInfoMe(),
           apiReservaCliente.listarMisReservas(),
-          apiMesas.obtenerMesas(),
-          apiMesas.obtenerZonas(),
+          apiMesas.obtenerMesas(TOKEN_CLIENTE),
+          apiMesas.obtenerZonas(TOKEN_CLIENTE),
         ]);
 
       state.perfil = perfilData;

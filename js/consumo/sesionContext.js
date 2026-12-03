@@ -26,7 +26,9 @@ const CLAVES_SESION = [
     "perfilData",
     "restsoft_user",
     "restsoft_empresa",
-    "restsoft_rol"
+    "restsoft_rol",
+    "restsoft_menu",
+    "restsoft_cart"
 ];
 
 function limpiarSesion() {

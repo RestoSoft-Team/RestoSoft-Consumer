@@ -1,5 +1,5 @@
-import { listarVentas } from 'js/datos/ventas.js';
-import { obtenerPerfilSesion } from 'js/consumo/sesionContext.js';
+import { listarVentas } from './ventas.js';
+import { obtenerPerfilSesion } from '../consumo/sesionContext.js';
 import { API_BASE, TOKEN } from "../consumo/config.js";
 
 const tbody = document.getElementById('tbodyPropinas');

@@ -2,9 +2,14 @@ import { API_BASE, TOKEN } from "../consumo/config.js";
 const authHeader = { 'Authorization': `Bearer ${TOKEN}` };
 
 export const api = {
-  obtenerMesas: async () => {
+  // tokenCliente: opcional. El panel del cliente lo pasa (TOKEN_CLIENTE)
+  // para autenticar como cliente aunque exista también una sesión de
+  // empleado abierta en el mismo navegador.
+  obtenerMesas: async (tokenCliente = null) => {
     try {
-      const response = await fetch(`${API_BASE}/mesas`, { headers: authHeader });
+      const response = await fetch(`${API_BASE}/mesas`, {
+        headers: { Authorization: `Bearer ${tokenCliente || TOKEN}` }
+      });
       if (!response.ok) throw new Error("Error al obtener mesas");
       return await response.json();
     } catch (error) {
@@ -12,9 +17,11 @@ export const api = {
       return [];
     }
   },
-  obtenerZonas: async () => {
+  obtenerZonas: async (tokenCliente = null) => {
     try {
-      const response = await fetch(`${API_BASE}/zonas`, { headers: authHeader });
+      const response = await fetch(`${API_BASE}/zonas`, {
+        headers: { Authorization: `Bearer ${tokenCliente || TOKEN}` }
+      });
       if (!response.ok) throw new Error("Error al obtener zonas");
       return await response.json();
     } catch (error) {
