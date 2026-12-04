@@ -1,4 +1,4 @@
-export const API_BASE = "http://localhost:8080/api";
+export const API_BASE = "https://restosoft-api.onrender.com/api";
 
 // Panel de empleados: el token del empleado tiene prioridad.
 export const TOKEN = localStorage.getItem("token") || localStorage.getItem("token_cliente");
